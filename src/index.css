@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans Thai", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-doc: "Sarabun", "IBM Plex Sans Thai", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: #f6f8fa;
+    color: #0f172a;
+  }
+}
+
+.font-doc {
+  font-family: var(--font-doc);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Exact A4 sheet styling using pure hex colors for reliable A4 PDF capture */
+.a4-page {
+  width: 794px;
+  min-height: 1123px;
+  height: 1123px;
+  background-color: #ffffff;
+  color: #0f172a;
+  font-family: "Sarabun", "IBM Plex Sans Thai", sans-serif;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+}
+
+.a4-page-slot {
+  width: 794px;
+  height: 1123px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Offscreen PDF capture stage: rendered at full 794x1123 without scaling distortion */
+.pdf-capture-stage {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  width: 794px;
+  z-index: -1;
+  pointer-events: none;
+  background-color: #ffffff;
+}
+
+/* Direct Print defaults to A5 portrait (148mm x 210mm) sent to system default printer */
+@page {
+  size: A5 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-root {
+    display: block !important;
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    width: 148mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .print-only-root .a4-page-slot {
+    width: 148mm !important;
+    height: 209.5mm !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    page-break-after: always;
+    break-after: page;
+  }
+
+  .print-only-root .a4-page-slot:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  .print-only-root .a4-page {
+    width: 794px !important;
+    height: 1123px !important;
+    min-height: 1123px !important;
+    transform: scale(0.7042) !important;
+    transform-origin: top left !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+  }
+}
